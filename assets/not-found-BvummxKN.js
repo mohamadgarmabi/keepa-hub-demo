@@ -1,0 +1,1 @@
+import{o,t}from"./jsx-runtime-C1aDFbWo.js";import{n}from"./app-shell-clSCl8_j.js";import{t as r}from"./status-page-EvmEl5nV.js";import{t as i}from"./meta-BImRPgN2.js";var a=t(),e=()=>i(`پیدا نشد`),s=o(function(){return a.jsx(n,{className:`min-h-[60dvh] content-center`,children:a.jsx(r,{status:404})})});export{s as default,e as meta};

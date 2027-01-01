@@ -1,0 +1,1 @@
+import{o as e}from"./ai-DL8eb_Bp.js";var t={self_hosted:`داخلی (خودمیزبان)`,free_tier:`بیرونی، رایگان با سهمیه`,paid:`بیرونی، پولی`},n=t=>!t||e(t);function r(e,t){let r=n(t.find(t=>t.id===e.providerId)),i=e.enabled?``:`، خاموش`;return{value:e.id,label:`${e.label} (${r?`بیرونی؛ فقط محتوای عمومی`:`داخلی`}${i})`}}export{n,r,t};

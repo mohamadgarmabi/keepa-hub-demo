@@ -1,0 +1,1 @@
+import{t}from"./select-CaifVweD.js";import{t as e}from"./jsx-runtime-C1aDFbWo.js";var n=e();function r(e){return n.jsx(t,{...e})}export{r as t};
