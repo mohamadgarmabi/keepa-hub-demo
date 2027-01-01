@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-C1aDFbWo.js";var e=t();function n(){return e.jsx(`a`,{href:``,className:`font-bold underline`,children:`بارگذاری نسخهٔ تازه (نوشتهٔ این صفحه پاک می‌شود)`})}export{n as t};

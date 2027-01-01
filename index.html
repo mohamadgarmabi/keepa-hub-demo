@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>سامانهٔ کارکنان کیپا · نمایشی</title>
+    <link rel="icon" href="/keepa-hub-demo/favicon.ico" />
+    <style>
+      @font-face {
+        font-family: 'Yekan Bakh';
+        src: url('/keepa-hub-demo/fonts/YekanBakhFaNum_VF.woff2') format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        font:
+          1rem/1.8 'Yekan Bakh',
+          system-ui,
+          sans-serif;
+      }
+      button {
+        justify-self: center;
+        min-height: 3rem;
+        padding: 0 1.5rem;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="message" role="status">در حال آماده‌سازی نمایش…</p>
+    <button id="retry" type="button" hidden>تلاش دوباره</button>
+    <noscript><p>برای دیدن این نمایش، جاوااسکریپت باید روشن باشد.</p></noscript>
+    <script>
+      (() => {
+        const base = '/keepa-hub-demo/';
+        const message = document.getElementById('message');
+        const retry = document.getElementById('retry');
+        const fail = (text) => {
+          message.textContent = text;
+          retry.hidden = false;
+        };
+        retry.addEventListener('click', () => {
+          sessionStorage.removeItem('keepa-demo-tries');
+          location.reload();
+        });
+        if (!('serviceWorker' in navigator) || !window.indexedDB) {
+          fail(
+            'این نمایش در این مرورگر یا پنجره اجرا نمی‌شود. پنجرهٔ خصوصی را ببندید یا با مرورگر دیگری باز کنید.',
+          );
+          return;
+        }
+        // The worker answers this same address once it is ready, so reloading is enough.
+        const tries = Number(sessionStorage.getItem('keepa-demo-tries') || 0);
+        if (tries >= 3) {
+          fail('نمایش آماده نشد. دوباره تلاش کنید.');
+          return;
+        }
+        navigator.serviceWorker
+          .register(base + 'sw.js', { scope: base, updateViaCache: 'none' })
+          .then((registration) => {
+            const installing = registration.installing;
+            installing?.addEventListener('statechange', () => {
+              if (installing.state === 'redundant') fail('نمایش آماده نشد. دوباره تلاش کنید.');
+            });
+            return navigator.serviceWorker.ready;
+          })
+          .then(() => {
+            sessionStorage.setItem('keepa-demo-tries', String(tries + 1));
+            location.reload();
+          })
+          .catch(() =>
+            fail(
+              'این نمایش در این مرورگر یا پنجره اجرا نمی‌شود. پنجرهٔ خصوصی را ببندید یا با مرورگر دیگری باز کنید.',
+            ),
+          );
+      })();
+    </script>
+  </body>
+</html>

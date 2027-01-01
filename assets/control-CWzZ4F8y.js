@@ -1,0 +1,1 @@
+var e=`w-full rounded-md border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground hover:border-input disabled:bg-muted disabled:text-muted-foreground aria-invalid:border-destructive`;export{e as t};

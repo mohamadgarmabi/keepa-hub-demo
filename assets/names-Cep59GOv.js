@@ -1,0 +1,1 @@
+var e={draft:`neutral`,ai_generated:`amber`,in_review:`amber`,approved:`brand`,published:`success`,archived:`neutral`},t=[{value:`company`,label:`همهٔ کیپا`},{value:`department`,label:`یک واحد`},{value:`team`,label:`یک تیم`},{value:`restricted`,label:`دسترسی محدود: فقط افراد انتخاب‌شده`}];export{e as n,t};

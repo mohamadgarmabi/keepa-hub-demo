@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-C1aDFbWo.js";var e=t();function n({children:t}){return e.jsx(`bdi`,{className:`font-tech text-[0.92em]`,children:t})}export{n as t};

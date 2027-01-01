@@ -1,0 +1,1 @@
+var e=`rounded-lg border border-border bg-card p-4 md:p-5`,t=`mx-auto w-full max-w-3xl`;export{e as n,t};

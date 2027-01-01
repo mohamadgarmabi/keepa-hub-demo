@@ -1,0 +1,1 @@
+import{_ as e,m as t,p as n,s as r}from"./schemas-CSjCRG4W.js";import{a}from"./common-Cw-MvVDr.js";var i=n({email:t(e=>typeof e==`string`?a(e).toLowerCase():e,r(`ایمیل را کامل وارد کنید، مثل name@keepa.example.`)),password:t(e=>typeof e==`string`?a(e):e,e({error:`رمز عبور را وارد کنید.`}).min(1,`رمز عبور را وارد کنید.`))});export{i as t};

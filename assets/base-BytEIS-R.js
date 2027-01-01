@@ -1,0 +1,1 @@
+var e=`/keepa-hub-demo/`.replace(/\/$/,``),t=t=>t.startsWith(`/`)?e+t:t;function n(t){if(!e||!t.startsWith(e))return t;let n=t.slice(e.length);return n.startsWith(`/`)?n:n===``||/^[?#]/.test(n)?`/${n}`:t}export{t as n,n as t};
